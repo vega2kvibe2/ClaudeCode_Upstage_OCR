@@ -23,8 +23,16 @@ backend/uploads/*
 # ========================
 .env
 *.env
+.env.local
+.env.production
+.env.production.local
+.env.staging
 !.env.example
 backend/.env
+frontend/.env
+frontend/.env.local
+frontend/.env.production
+frontend/.env.production.local
 
 # ========================
 # Node / Frontend

@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
+from app.config import settings
 from app.database import Base, engine
 from app import models  # noqa: F401 — Base에 Receipt·ReceiptItem 등록 (create_all 필수)
 from app.routers import receipts, stats, categories
@@ -13,12 +14,10 @@ app = FastAPI(
     version="1.0.0",
 )
 
+# CORS: 개발은 config.py 기본값(localhost), 운영은 ALLOWED_ORIGINS 환경변수로 주입
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",  # Vite 개발 서버
-        "http://localhost:3000",
-    ],
+    allow_origins=settings.cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

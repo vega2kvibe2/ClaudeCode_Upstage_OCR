@@ -1,8 +1,9 @@
 import axios from 'axios'
 
-// vite.config.js proxy 설정으로 /api → localhost:8000 으로 자동 프록시됨
+// 개발: VITE_API_BASE_URL 미설정 → Vite 프록시 사용 (vite.config.js: /api → localhost:8000)
+// 운영: Vercel Dashboard > Settings > Environment Variables 에서 VITE_API_BASE_URL 설정
 const api = axios.create({
-  baseURL: '',
+  baseURL: import.meta.env.VITE_API_BASE_URL || '',
   timeout: 15000,
 })
 
