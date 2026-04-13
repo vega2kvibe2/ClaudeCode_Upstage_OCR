@@ -25,3 +25,10 @@ class StatsSummaryResponse(BaseModel):
     daily: List[DailyStats]
     current_month_total: float
     top_category: str
+
+
+class StatsSummaryApiResponse(BaseModel):
+    """GET /api/stats/summary 응답"""
+    success: bool = True
+    data: StatsSummaryResponse
+    message: str = ""

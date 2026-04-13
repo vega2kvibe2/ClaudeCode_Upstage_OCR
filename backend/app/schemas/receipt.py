@@ -57,3 +57,30 @@ class ReceiptListResponse(BaseModel):
     page: int
     limit: int
     total_pages: int
+
+
+# ── API 응답 래퍼 (PRD 섹션 5.2) ─────────────────────────────────────────────
+
+class ReceiptData(BaseModel):
+    receipt: ReceiptResponse
+
+
+class ReceiptApiResponse(BaseModel):
+    """단건 영수증 응답 (GET /{id}, PUT /{id})"""
+    success: bool = True
+    data: ReceiptData
+    message: str = ""
+
+
+class UploadApiResponse(BaseModel):
+    """POST /upload 응답 — OCR 결과 + 저장된 영수증"""
+    success: bool = True
+    data: ReceiptData
+    message: str = ""
+
+
+class ReceiptListApiResponse(BaseModel):
+    """GET / 목록 응답 — 페이지네이션 포함"""
+    success: bool = True
+    data: ReceiptListResponse
+    message: str = ""
