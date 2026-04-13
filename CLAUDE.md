@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## PRD 동기화 규칙
+  코드나 기능을 변경할 때마다 `PRD_AI_영수증_지출관리.md`의 관련 섹션을
+  변경 내용에 맞게 업데이트 합니다.
+
 ## 프로젝트 개요
 
 AI가 영수증 이미지를 OCR로 분석하여 지출을 자동 기록·시각화하는 웹 애플리케이션.

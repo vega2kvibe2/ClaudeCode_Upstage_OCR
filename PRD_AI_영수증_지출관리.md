@@ -440,10 +440,10 @@ hover:border-primary-400 hover:bg-primary-50 transition-colors duration-200
 |------|------|------|
 | Python | 3.11+ | 런타임 |
 | FastAPI | 0.110+ | REST API 서버, 자동 Swagger 문서 |
-| LangChain | 1.2+ | LLM 파이프라인 |
-| langchain-upstage | 0.7+ | Upstage Vision LLM OCR |
+| LangChain | 1.2.15 | LLM 파이프라인 |
+| langchain-upstage | 0.7.7 | Upstage Vision LLM OCR |
 | SQLite | 내장 | 데이터 저장 |
-| SQLAlchemy | 2.0+ | ORM (SQL Injection 방지) |
+| SQLAlchemy | 2.0.49 | ORM (SQL Injection 방지) |
 | python-multipart | - | 파일 업로드 처리 |
 
 ### 8.2 프론트엔드

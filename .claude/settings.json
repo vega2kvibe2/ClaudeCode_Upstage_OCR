@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "agent",
+            "model": "claude-haiku-4-5-20251001",
+            "timeout": 90,
+            "statusMessage": "PRD 동기화 확인 중...",
+            "prompt": "방금 파일이 수정되었습니다. 도구 입력 정보: $ARGUMENTS\n\n다음 절차에 따라 PRD 동기화 여부를 판단하세요.\n\n1. tool_input.file_path 또는 tool_input.new_path 값을 확인합니다.\n\n2. 아래 조건 중 하나라도 해당하면 즉시 종료(아무것도 하지 않음):\n   - 파일 경로에 'PRD' 포함\n   - 확장자: .md, .env, .gitignore, .txt, .lock, .json, .yaml, .yml\n   - 경로에 포함: uploads/, images/, .venv/, __pycache__/, node_modules/, dist/\n\n3. .py, .ts, .tsx, .js, .jsx 파일이 수정된 경우:\n   - 수정된 파일을 읽어 변경 내용을 파악합니다.\n   - C:/claude_upstage_ocr/PRD_AI_영수증_지출관리.md 를 읽습니다.\n   - PRD 업데이트가 필요한 변경 사항(아래 중 하나)이 있으면 해당 섹션만 수정합니다:\n     * API 엔드포인트 추가·변경·삭제\n     * DB 스키마(테이블·컬럼) 변경\n     * 새 기능 추가 또는 기존 기능 제거\n     * 비즈니스 로직의 핵심 변경\n   - 위 변경 사항이 없으면(단순 리팩토링, 버그픽스, 주석 등) 아무것도 하지 않습니다."
+          }
+        ]
+      }
+    ]
+  }
+}

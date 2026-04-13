@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from app.database import Base, engine
+from app import models  # noqa: F401 — Base에 Receipt·ReceiptItem 등록 (create_all 필수)
 from app.routers import receipts, stats, categories
 
 app = FastAPI(
